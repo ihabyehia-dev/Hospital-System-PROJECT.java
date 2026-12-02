@@ -69,6 +69,10 @@ public class TestRunner {
     private static void testConnectedWorkflow() {
         System.out.println("\n-- BOTH DATA STRUCTURES WORKING TOGETHER --");
         HospitalSystem hospital = new HospitalSystem();
+        check(!hospital.registerPatient(new Patient(301, "Test", 20, null, 1)),
+                "Missing visit reason is rejected");
+        check(!hospital.registerPatient(new Patient(301, "Test", 20, "  ", 1)),
+                "Whitespace-only visit reason is rejected");
         check(hospital.registerPatient(p(301, 4)), "Register first patient");
         check(hospital.registerPatient(p(302, 1)), "Register second patient");
         check(!hospital.registerPatient(p(301, 2)), "Duplicate patient ID is rejected");

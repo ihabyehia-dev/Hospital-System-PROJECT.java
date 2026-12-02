@@ -1,3 +1,4 @@
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /** Console menu for the emergency-room simulation. */
@@ -5,6 +6,16 @@ public class Main {
     private static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
+        try {
+            runMenu();
+        } catch (NoSuchElementException endOfInput) {
+            System.out.println("\nInput closed. Program closed.");
+        } finally {
+            input.close();
+        }
+    }
+
+    private static void runMenu() {
         HospitalSystem hospital = new HospitalSystem();
         int choice;
         System.out.println("==============================================");
@@ -61,7 +72,6 @@ public class Main {
                     System.out.println("Please choose a number from 0 to 10.");
             }
         } while (choice != 0);
-        input.close();
     }
 
     private static void showMenu() {

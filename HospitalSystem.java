@@ -12,7 +12,8 @@ public class HospitalSystem {
         if (patient == null || patient.getId() <= 0 || patient.getAge() < 0
                 || patient.getAge() > 120 || patient.getPriority() < 1
                 || patient.getPriority() > 5 || patient.getName() == null
-                || patient.getName().trim().isEmpty()) return false;
+                || patient.getName().trim().isEmpty() || patient.getReason() == null
+                || patient.getReason().trim().isEmpty()) return false;
 
         // IDs must be unique in both queues.
         if (arrivalQueue.search(patient.getId()) != null

@@ -49,7 +49,7 @@ The optional `TestRunner.java` class checks both custom queues and the workflow 
 java TestRunner
 ```
 
-Expected summary: **33 passed, 0 failed**. The normal application starts with `java Main`.
+The runner prints the number of passing and failing checks and exits with an error if a check fails. Start the interactive menu with `java Main`.
 
 ## Example demonstration
 
